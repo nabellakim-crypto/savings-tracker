@@ -831,9 +831,18 @@ a {
   font-weight: 700;
 }
 
-.form-group input,
-.form-group select,
-.form-group textarea {
+/* ========================================
+   GLOBAL INPUT, SELECT & TEXTAREA STYLING
+   ======================================== */
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="search"],
+select,
+textarea {
   padding: 12px 16px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
@@ -841,15 +850,94 @@ a {
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
   transition: all var(--transition-fast);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
 }
 
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
+input[type="text"]:hover,
+input[type="number"]:hover,
+input[type="email"]:hover,
+input[type="password"]:hover,
+input[type="date"]:hover,
+input[type="search"]:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--text-muted);
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="date"]:focus,
+input[type="search"]:focus,
+select:focus,
+textarea:focus {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
   background-color: var(--bg-card);
+  outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* Custom Select Dropdown Arrow */
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+[data-theme="dark"] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* Custom Checkbox Styling */
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-color);
+  border-radius: 5px;
+  background-color: var(--bg-app);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  flex-shrink: 0;
+}
+
+input[type="checkbox"]:hover {
+  border-color: var(--color-primary);
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
 
 .checkbox-container {
@@ -1302,11 +1390,13 @@ a {
   color: var(--color-success);
 }
 
-/* Filter controls bar for transactions page */
+/* ========================================
+   FILTER BAR - TRANSACTIONS PAGE
+   ======================================== */
 .filters-bar {
   display: flex;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 0;
   align-items: center;
   flex-wrap: wrap;
 }
@@ -1314,6 +1404,7 @@ a {
 .search-input-wrapper {
   position: relative;
   flex-grow: 1;
+  min-width: 220px;
 }
 
 .search-input-wrapper i {
@@ -1324,15 +1415,19 @@ a {
   color: var(--text-muted);
   width: 18px;
   height: 18px;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .search-input-wrapper input {
   padding-left: 44px;
   width: 100%;
+  height: 44px;
 }
 
 .filter-select {
-  min-width: 160px;
+  min-width: 170px;
+  height: 44px;
 }
 
 /* Analytics page grid details */
